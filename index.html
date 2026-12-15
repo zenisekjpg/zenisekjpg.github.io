@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ondřej Ženíšek — Fotograf &amp; grafik | zenisekjpg.com</title>
+  <meta name="description" content="Ondřej Ženíšek — Fotograf a grafik. Automotive, komerce, firemní eventy, a grafický design. Brno a celá ČR." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0A0A0A',
+            muted: '#737373',
+            watermark: '#F7F7F7',
+            hairline: '#E5E5E5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Jemný galerijní pohyb snímků při najetí myší */
+    .gallery-media {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .gallery-card:hover .gallery-media {
+      transform: scale(1.015);
+    }
+
+    /* Aktivní podtržení filtru */
+    .filter-link {
+      position: relative;
+    }
+    .filter-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #0A0A0A;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-link.active::after,
+    .filter-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Minimalistické spodní linky formuláře */
+    .editorial-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #D4D4D4;
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+    .editorial-input:focus {
+      outline: none;
+      border-bottom-color: #0A0A0A;
+    }
+
+    /* Čistý posuvník */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0A0A0A;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-ink selection:text-white">
+
+  <!-- =====================================================================
+       STATICKÉ GEOMETRICKÉ "Z" ZE ZADNÍ STRANY VIZITKY (PEVNÉ V POZADÍ)
+  ====================================================================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-end overflow-hidden" aria-hidden="true">
+    <svg
+      class="h-[94vh] w-auto translate-x-[12%] sm:translate-x-[3%] text-watermark"
+      viewBox="0 0 400 500"
+      fill="currentColor"
+    >
+      <path d="M45 20 H375 L148 410 H375 V480 H25 L252 90 H45 Z" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       1. MINIMALISTICKÁ PLOVOUCÍ HLAVIČKA
+  ====================================================================== -->
+  <header id="site-header" class="sticky top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4 md:py-5 flex items-center justify-between">
+      
+      <!-- Logo zenisek / .jpg jako čistá černá typografie bez podkladu -->
+      <a
+        href="#top"
+        class="inline-flex flex-col justify-center text-ink font-display font-extrabold text-[17px] sm:text-lg leading-[1.02] tracking-[-0.035em] hover:opacity-65 transition-opacity"
+        aria-label="zenisek.jpg — domů"
+      >
+        <span>zenisek</span>
+        <span>.jpg</span>
+      </a>
+
+      <!-- Desktop navigace (zvětšené položky pro notebook a desktop) -->
+      <nav class="hidden md:flex items-center md:gap-9 lg:gap-11 md:text-base lg:text-[17px] font-medium tracking-[-0.01em] text-ink">
+        <a href="#prace" class="hover:opacity-50 transition-opacity py-1">Portfolio</a>
+        <a href="#sluzby" class="hover:opacity-50 transition-opacity py-1">Služby</a>
+        <a href="#o-mne" class="hover:opacity-50 transition-opacity py-1">O mně</a>
+        <a href="#kontakt" class="hover:opacity-50 transition-opacity py-1">Kontakt</a>
+      </nav>
+
+      <!-- Mobilní přepínač menu -->
+      <button
+        id="mobile-toggle"
+        type="button"
+        class="md:hidden text-sm font-medium text-ink py-2 px-1 hover:opacity-60 transition-opacity"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobilní menu -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-white/95 backdrop-blur-md px-6 pb-8 pt-2">
+      <nav class="flex flex-col gap-5 text-lg font-display font-semibold text-ink">
+        <a href="#prace" class="mobile-link hover:opacity-50 transition-opacity">Portfolio</a>
+        <a href="#sluzby" class="mobile-link hover:opacity-50 transition-opacity">Služby</a>
+        <a href="#o-mne" class="mobile-link hover:opacity-50 transition-opacity">O mně</a>
+        <a href="#kontakt" class="mobile-link hover:opacity-50 transition-opacity">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HLAVNÍ OBSAH
+  ====================================================================== -->
+  <main id="top" class="relative z-10">
+
+    <!-- ===================================================================
+         2. EDITORIAL HERO SEKCE
+    ==================================================================== -->
+    <section class="pt-6 pb-10 md:pt-10 md:pb-14">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        
+        <div class="max-w-4xl">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-muted font-medium mb-3 sm:mb-4">
+            Fotograf &amp; grafik
+          </p>
+
+          <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[5rem] tracking-[-0.04em] leading-[1.18] md:leading-[1.15] text-ink">
+            Ondřej Ženíšek
+          </h1>
+
+          <p class="mt-4 sm:mt-6 text-base sm:text-xl text-neutral-700 font-normal leading-[1.6] max-w-2xl">
+            Vizuály pro auta, komerci a značky, které nepotřebují vysvětlování.
+          </p>
+        </div>
+
+        <!-- ZDE VYMĚNÍŠ ÚVODNÍ FOTKU: nahraj soubor fotky/hero.jpg -->
+        <figure class="mt-7 sm:mt-10">
+          <div class="w-full aspect-[16/9] md:aspect-[21/9] max-h-[540px] overflow-hidden bg-neutral-100">
+            <img
+              src="fotky/hero.jpg"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90';"
+              alt="BMW M3 Competition"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="mt-3 sm:mt-4 flex items-center justify-between text-xs sm:text-sm text-muted">
+            <span>01 — BMW M3 Competition</span>
+            <span class="hidden sm:inline">zenisekjpg.com</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. VYBRANÁ PRÁCE (ASYMETRICKÁ 2-SLOUPOVÁ MONOGRAFIE)
+    ==================================================================== -->
+    <section id="prace" class="py-10 md:py-14 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        
+        <!-- Záhlaví a minimalistické textové filtry -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 md:mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2">01 / Portfolio</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.2] text-ink">
+              Vybraná práce
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-7 text-[13px] sm:text-sm font-medium" role="tablist" aria-label="Filtrovat projekty">
+            <button type="button" data-filter="all" class="filter-link active text-ink cursor-pointer">
+              Vše
+            </button>
+            <button type="button" data-filter="automotive" class="filter-link text-muted hover:text-ink transition-colors cursor-pointer">
+              Automotive
+            </button>
+            <button type="button" data-filter="komerce" class="filter-link text-muted hover:text-ink transition-colors cursor-pointer">
+              Komerce
+            </button>
+            <button type="button" data-filter="eventy" class="filter-link text-muted hover:text-ink transition-colors cursor-pointer">
+              Eventy
+            </button>
+            <button type="button" data-filter="grafika" class="filter-link text-muted hover:text-ink transition-colors cursor-pointer">
+              Grafika
+            </button>
+          </div>
+        </div>
+
+        <!-- Vzdušná 2-sloupcová galerie s vyváženými rozestupy -->
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-12 gap-y-10 md:gap-y-12 md:gap-x-8 items-start">
+          <!-- Vykresleno automaticky ze seznamu projects dole v JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SLUŽBY (CO DĚLÁM — BEZ KARTIČEK A RÁMEČKŮ)
+    ==================================================================== -->
+    <section id="sluzby" class="py-10 md:py-14 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        
+        <div class="mb-8 md:mb-10">
+          <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2">02 / Služby</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.2] text-ink">
+            Co dělám
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-8">
+          
+          <div>
+            <p class="text-xs tracking-[0.15em] text-muted uppercase mb-2">01 / Automotive</p>
+            <h3 class="font-display font-semibold text-xl leading-[1.3] text-ink mb-2">Automotive</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.6]">
+              Exteriéry, detaily i dynamické záběry vozů pro dealery, značky a soukromé sbírky.
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.15em] text-muted uppercase mb-2">02 / Komerce</p>
+            <h3 class="font-display font-semibold text-xl leading-[1.3] text-ink mb-2">Komerce</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.6]">
+              Čisté studiové i lifestyle snímky pro e-shopy, kampaně a katalogy.
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.15em] text-muted uppercase mb-2">03 / Firemní eventy</p>
+            <h3 class="font-display font-semibold text-xl leading-[1.3] text-ink mb-2">Firemní eventy</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.6]">
+              Autentická reportáž z konferencí, launchů a firemních akcí bez rušení dění.
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.15em] text-muted uppercase mb-2">04 / Grafický design</p>
+            <h3 class="font-display font-semibold text-xl leading-[1.3] text-ink mb-2">Grafický design</h3>
+            <p class="text-sm sm:text-base text-neutral-600 leading-[1.6]">
+              Vizuální identity, loga, tiskoviny a grafika navazující na fotografickou produkci.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. O MNĚ (ASYMETRICKÝ 2-SLOUPOVÝ SPLIT)
+    ==================================================================== -->
+    <section id="o-mne" class="py-10 md:py-14 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-start">
+          
+          <div class="lg:col-span-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2.5">03 / O mně</p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl lg:text-[2.35rem] tracking-[-0.03em] leading-[1.4] sm:leading-[1.35] text-ink">
+              Jsem Ondřej Ženíšek. Spojuji fotografii a grafický design do jednoho čistého celku, od prvního záběru až po finální vizuál na web nebo do tisku. Působím v Brně, Liberci a po domluvě i v celé ČR.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-4 lg:col-start-9 grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-5 pt-1">
+            <div>
+              <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-muted mb-1">Lokalita</p>
+              <p class="text-sm sm:text-base font-medium text-ink">Brno, Liberec / celá ČR</p>
+            </div>
+            <div>
+              <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-muted mb-1">Dodání</p>
+              <p class="text-sm sm:text-base font-medium text-ink">do 24–72 h</p>
+            </div>
+            <div>
+              <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-muted mb-1">Zaměření</p>
+              <p class="text-sm sm:text-base font-medium text-ink">Foto &amp; Grafika</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. KONTAKT (ZADNÍ STRANA VIZITKY + ČISTÝ FORMULÁŘ)
+    ==================================================================== -->
+    <section id="kontakt" class="py-10 md:py-14 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
+          
+          <!-- Levý sloupec: Kontakty podle zadní strany vizitky -->
+          <div class="lg:col-span-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-muted mb-2.5">04 / Kontakt</p>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-[-0.03em] leading-[1.35] text-ink">
+              Máte projekt?<br />
+              <span class="inline-block mt-3">Napište mi.</span>
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-[1.6]">
+              Odpovídám do 24 hodin.
+            </p>
+
+            <!-- Přímé kontakty z vizitky -->
+            <div class="mt-7 sm:mt-9 space-y-4 sm:space-y-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-muted mb-0.5">Telefon</p>
+                <a href="tel:+420774314190" class="text-base sm:text-lg font-medium text-ink hover:opacity-55 transition-opacity">
+                  +420 774 314 190
+                </a>
+              </div>
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-muted mb-0.5">E-mail</p>
+                <div class="flex items-center gap-4 flex-wrap">
+                  <a href="mailto:ondrej.zenisek@email.cz" class="text-base sm:text-lg font-medium text-ink hover:opacity-55 transition-opacity">
+                    ondrej.zenisek@email.cz
+                  </a>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="text-xs text-muted hover:text-ink underline underline-offset-4 transition-colors cursor-pointer"
+                  >
+                    Kopírovat
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-muted mb-0.5">Instagram</p>
+                <a
+                  href="https://instagram.com/zenisek.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-base sm:text-lg font-medium text-ink hover:opacity-55 transition-opacity"
+                >
+                  @zenisek.jpg
+                </a>
+              </div>
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-muted mb-0.5">Web</p>
+                <a
+                  href="https://zenisekjpg.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-base sm:text-lg font-medium text-ink hover:opacity-55 transition-opacity"
+                >
+                  zenisekjpg.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pravý sloupec: Minimalistický podtržený formulář -->
+          <div class="lg:col-span-6 lg:col-start-7">
+            <form id="contact-form" class="space-y-6" novalidate>
+              <div>
+                <label for="field-name" class="block text-xs uppercase tracking-[0.16em] text-muted mb-1.5">
+                  Jméno
+                </label>
+                <input
+                  id="field-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jan Novák"
+                  class="editorial-input w-full py-2.5 text-base text-ink placeholder:text-neutral-300"
+                />
+              </div>
+
+              <div>
+                <label for="field-email" class="block text-xs uppercase tracking-[0.16em] text-muted mb-1.5">
+                  E-mail
+                </label>
+                <input
+                  id="field-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="jan@domena.cz"
+                  class="editorial-input w-full py-2.5 text-base text-ink placeholder:text-neutral-300"
+                />
+              </div>
+
+              <div>
+                <label for="field-category" class="block text-xs uppercase tracking-[0.16em] text-muted mb-1.5">
+                  Typ projektu
+                </label>
+                <select
+                  id="field-category"
+                  name="category"
+                  class="editorial-input w-full py-2.5 text-base text-ink cursor-pointer"
+                >
+                  <option value="Automotive">Automotive</option>
+                  <option value="Komerce">Komerce</option>
+                  <option value="Eventová fotografie">Eventy</option>
+                  <option value="Grafický design">Grafický design</option>
+                  <option value="Foto & Grafika">Foto &amp; Grafika</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="field-message" class="block text-xs uppercase tracking-[0.16em] text-muted mb-1.5">
+                  Zpráva
+                </label>
+                <textarea
+                  id="field-message"
+                  name="message"
+                  rows="3"
+                  required
+                  placeholder="Napište mi stručně o vašem projektu, lokalitě nebo termínu..."
+                  class="editorial-input w-full py-2.5 text-base text-ink placeholder:text-neutral-300 resize-y"
+                ></textarea>
+              </div>
+
+              <p id="form-error" class="hidden text-sm text-ink font-medium">
+                Vyplňte prosím jméno, platný e-mail a zprávu.
+              </p>
+
+              <div class="pt-1">
+                <button
+                  type="submit"
+                  class="bg-ink text-white text-sm font-medium px-8 py-3.5 hover:bg-neutral-800 transition-colors cursor-pointer"
+                >
+                  Odeslat poptávku
+                </button>
+              </div>
+            </form>
+
+            <!-- Potvrzení po odeslání -->
+            <div id="form-confirmation" class="hidden py-8 space-y-5">
+              <p class="text-xs uppercase tracking-[0.18em] text-muted">Odesláno</p>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl leading-[1.25] text-ink">
+                Děkuji za zprávu.
+              </h3>
+              <p class="text-base text-neutral-600 leading-[1.6] max-w-md">
+                Ozvu se Vám zpět do 24 hodin. Pokud na projekt spěcháte, zavolejte přímo na <a href="tel:+420774314190" class="text-ink underline underline-offset-4">+420 774 314 190</a>.
+              </p>
+              <div class="pt-2">
+                <button
+                  id="form-reset-btn"
+                  type="button"
+                  class="text-sm font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  Odeslat další zprávu
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       7. MINIMALISTICKÁ PATIČKA
+  ====================================================================== -->
+  <footer class="relative z-10 py-8 sm:py-10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="text-xs text-muted">
+        &copy; <span id="year"></span> Ondřej Ženíšek — Fotograf &amp; grafik
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SVĚTLÝ GALERIJNÍ LIGHTBOX (OVLÁDÁNÍ MYŠÍ, KLÁVESNICÍ I SWIPEM)
+  ====================================================================== -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden bg-white/75 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detail projektu"
+  >
+    <div class="min-h-screen max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-6 sm:py-10 flex flex-col justify-between">
+      
+      <!-- Horní lišta -->
+      <div class="flex items-center justify-between py-2 drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">
+        <span id="lb-counter" class="text-xs uppercase tracking-[0.18em] text-muted">
+          01 / 06
+        </span>
+
+        <div class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-ink">
+          <button id="lb-prev" type="button" class="hover:opacity-50 transition-opacity cursor-pointer" aria-label="Předchozí">
+            ← Předchozí
+          </button>
+          <button id="lb-next" type="button" class="hover:opacity-50 transition-opacity cursor-pointer" aria-label="Další">
+            Další →
+          </button>
+          <button id="lb-close" type="button" class="hover:opacity-50 transition-opacity cursor-pointer" aria-label="Zavřít">
+            Zavřít
+          </button>
+        </div>
+      </div>
+
+      <!-- Snímek -->
+      <div class="my-8 flex items-center justify-center">
+        <img
+          id="lb-img"
+          src=""
+          alt=""
+          class="max-h-[68vh] w-auto max-w-full object-contain select-none"
+        />
+      </div>
+
+      <!-- Spodní popis a výzva k poptávce -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <p id="lb-cat" class="text-xs uppercase tracking-[0.16em] text-muted mb-1">
+            Automotive
+          </p>
+          <h3 id="lb-title" class="font-display font-bold text-xl sm:text-2xl leading-[1.25] text-ink">
+            Název projektu
+          </h3>
+          <p id="lb-note" class="mt-1.5 text-sm text-neutral-600 leading-[1.6] max-w-xl">
+            Jednovětný popis realizace.
+          </p>
+        </div>
+
+        <button
+          id="lb-cta"
+          type="button"
+          class="self-start sm:self-end text-sm font-medium text-ink underline underline-offset-4 hover:opacity-55 transition-opacity cursor-pointer"
+        >
+          Poptat podobný projekt →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    // ZDE SPRAVUJEŠ POLOŽKY PORTFOLIA — stačí přepsat název, kategorii, cestu k fotce v složce fotky/ nebo zkopírovat blok
+    // Dostupné kategorie pro filtr: 'automotive', 'komerce', 'eventy', 'grafika'
+    const projects = [
+      {
+        title: 'Scenérie dvou starých „stodvacítek“',
+        category: 'automotive',
+        categoryName: 'Automotive',
+        formValue: 'Automotive',
+        layout: 'md:col-span-7',
+        aspect: 'aspect-[16/10]',
+        image: 'fotky/01.jpg',
+        fallback: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1800&q=90',
+        note: 'Exteriérová série zaměřená na čisté linie karoserie a přirozené světlo.'
+      },
+      {
+        title: 'Referenční foto pro realizační firmu',
+        category: 'komerce',
+        categoryName: 'Komerce',
+        formValue: 'Komerce',
+        layout: 'md:col-span-5 md:mt-10',
+        aspect: 'aspect-[4/5]',
+        image: 'fotky/02.jpg',
+        fallback: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=90',
+        note: 'Dokumentace hotové zakázky na stadionu FC Slovan Liberec pro další marketingovou propagaci.'
+      },
+      {
+        title: 'Vteřina, která změní všechno',
+        category: 'eventy',
+        categoryName: 'Eventy',
+        formValue: 'Eventová fotografie',
+        layout: 'md:col-span-5',
+        aspect: 'aspect-[4/5]',
+        image: 'fotky/03.jpg',
+        fallback: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=90',
+        note: 'Vteřina ticha a naprostého soustředění, kdy se slova mění v činy.'
+      },
+      {
+        title: 'Svatba s vůní benzínu a nostalgie',
+        category: 'eventy',
+        categoryName: 'Eventy',
+        formValue: 'Eventová fotografie',
+        layout: 'md:col-span-7 md:mt-12',
+        aspect: 'aspect-[16/10]',
+        image: 'fotky/04.jpg',
+        fallback: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=90',
+        note: 'Nemusíte mít svatbu vždy podle šablony, aneb když se elegance svatebního dne potká s nestárnoucí klasikou na čtyřech kolech.'
+      },
+      {
+        title: 'BMW M3 Competition',
+        category: 'automotive',
+        categoryName: 'Automotive',
+        formValue: 'Automotive',
+        layout: 'md:col-span-7 md:mt-10',
+        aspect: 'aspect-[16/10]',
+        image: 'fotky/05.jpg',
+        fallback: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=90',
+        note: 'Série po aplikaci ochranné fólie a keramiky s důrazem na hloubku laku.'
+      },
+      {
+        title: 'Skleněné flakony & kosmetika',
+        category: 'komerce',
+        categoryName: 'Komerce',
+        formValue: 'Komerce',
+        layout: 'md:col-span-5',
+        aspect: 'aspect-[4/5]',
+        image: 'fotky/06.jpg',
+        fallback: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1200&q=90',
+        note: 'Minimalistická produktová scéna se směrovaným světlem pro kampaň na web i sociální sítě.'
+      },
+      {
+          title: 'Emoce v cíli Drift Corporation',
+        category: 'eventy',
+        categoryName: 'Eventy',
+        formValue: 'Eventová fotografie',
+        layout: 'md:col-span-5',
+        aspect: 'aspect-[4/5]',
+        image: 'fotky/07.jpg',
+        fallback: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=90',
+        note: 'Okamžik čisté euforii a uvolnění napětí v cílí po jízdě na závodech Drift Corporation u Nisy v Liberci.'
+      },
+      {
+        title: 'Tandemový drift',
+        category: 'eventy',
+        categoryName: 'Eventy',
+        formValue: 'Eventová fotografie',
+        layout: 'md:col-span-7 md:mt-10',
+        aspect: 'aspect-[16/10]',
+        image: 'fotky/08.jpg',
+        fallback: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=90',
+        note: 'Červené BMW E30 v těsném závěsu za černou E36 při průjezdu zatáčkou na závodech Drift Corporation.'
+      }
+    ];
+
+    const workGrid = document.getElementById('work-grid');
+    const filterButtons = document.querySelectorAll('.filter-link');
+    let currentList = [...projects];
+    let currentIndex = 0;
+
+    function renderWork(filter = 'all') {
+      currentList = filter === 'all'
+        ? [...projects]
+        : projects.filter(item => item.category === filter);
+
+      workGrid.innerHTML = currentList.map((item, idx) => {
+        const spanClass = filter === 'all' ? item.layout : 'md:col-span-6';
+        const aspectClass = filter === 'all' ? item.aspect : 'aspect-[3/2]';
+
+        return `
+          <article
+            class="gallery-card group cursor-pointer ${spanClass}"
+            data-index="${idx}"
+            tabindex="0"
+            role="button"
+            aria-label="${item.title} — ${item.categoryName}"
+          >
+            <div class="w-full ${aspectClass} overflow-hidden bg-neutral-100">
+              <img
+                src="${item.image}"
+                onerror="this.onerror=null;this.src='${item.fallback}';"
+                alt="${item.title}"
+                loading="lazy"
+                class="gallery-media w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="mt-3 sm:mt-4 flex items-baseline justify-between gap-4">
+              <h3 class="font-display font-semibold text-base sm:text-lg text-ink">
+                ${item.title}
+              </h3>
+              <span class="text-xs sm:text-sm text-muted shrink-0">
+                ${item.categoryName}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        const open = () => openLightbox(Number(card.dataset.index));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'text-ink');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('active', 'text-ink');
+        btn.classList.remove('text-muted');
+        renderWork(btn.dataset.filter);
+      });
+    });
+
+    // Lightbox ovládání (klik, klávesnice i dotykový swipe)
+    const lightbox = document.getElementById('lightbox');
+    const lbCounter = document.getElementById('lb-counter');
+    const lbImg = document.getElementById('lb-img');
+    const lbCat = document.getElementById('lb-cat');
+    const lbTitle = document.getElementById('lb-title');
+    const lbNote = document.getElementById('lb-note');
+    const lbClose = document.getElementById('lb-close');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbCta = document.getElementById('lb-cta');
+
+    function updateLightbox() {
+      const item = currentList[currentIndex];
+      if (!item) return;
+      const num = String(currentIndex + 1).padStart(2, '0');
+      const total = String(currentList.length).padStart(2, '0');
+      lbCounter.textContent = `${num} / ${total}`;
+      lbImg.onerror = () => {
+        lbImg.onerror = null;
+        lbImg.src = item.fallback;
+      };
+      lbImg.src = item.image;
+      lbImg.alt = item.title;
+      lbCat.textContent = item.categoryName;
+      lbTitle.textContent = item.title;
+      lbNote.textContent = item.note;
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+      updateLightbox();
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % currentList.length;
+      updateLightbox();
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', showPrev);
+    lbNext.addEventListener('click', showNext);
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    });
+
+    // Dotykový swipe v lightboxu pro mobilní zařízení
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        if (deltaX > 0) showPrev();
+        else showNext();
+      }
+    }, { passive: true });
+
+    // Proklik z lightboxu do formuláře
+    const fieldCategory = document.getElementById('field-category');
+    const fieldMessage = document.getElementById('field-message');
+
+    lbCta.addEventListener('click', () => {
+      const item = currentList[currentIndex];
+      closeLightbox();
+      if (item) {
+        fieldCategory.value = item.formValue;
+        fieldMessage.value = `Dobrý den, mám zájem o podobný projekt jako „${item.title}“. `;
+      }
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => fieldMessage.focus(), 450);
+    });
+
+    // Jemné zmlžení hlavičky při scrollování
+    const siteHeader = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('bg-white/85', 'backdrop-blur-md');
+      } else {
+        siteHeader.classList.remove('bg-white/85', 'backdrop-blur-md');
+      }
+    }, { passive: true });
+
+    // Mobilní menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileToggle.addEventListener('click', () => {
+      const hidden = mobileDrawer.classList.toggle('hidden');
+      mobileToggle.setAttribute('aria-expanded', String(!hidden));
+      mobileToggle.textContent = hidden ? 'Menu' : 'Zavřít';
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.textContent = 'Menu';
+      });
+    });
+
+    // Jednoklikové kopírování e-mailu
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'ondrej.zenisek@email.cz';
+      const el = document.createElement('textarea');
+      el.value = email;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        copyEmailBtn.textContent = 'Zkopírováno';
+        setTimeout(() => {
+          copyEmailBtn.textContent = 'Kopírovat';
+        }, 2000);
+      } catch (err) {
+        copyEmailBtn.textContent = email;
+      } finally {
+        document.body.removeChild(el);
+      }
+    });
+
+    // Formulář
+    const contactForm = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formConfirmation = document.getElementById('form-confirmation');
+    const formResetBtn = document.getElementById('form-reset-btn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('field-name').value.trim();
+      const email = document.getElementById('field-email').value.trim();
+      const category = document.getElementById('field-category').value;
+      const message = fieldMessage.value.trim();
+
+      if (!name || !email || !email.includes('@') || !message) {
+        formError.textContent = 'Vyplňte prosím jméno, platný e-mail a zprávu.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Odesílám...';
+
+      try {
+        const response = await fetch('https://formspree.io/f/moewwdna', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            category,
+            message
+          })
+        });
+
+        if (response.ok) {
+          contactForm.classList.add('hidden');
+          formConfirmation.classList.remove('hidden');
+        } else {
+          formError.textContent = 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.';
+          formError.classList.remove('hidden');
+        }
+      } catch (err) {
+        formError.textContent = 'Chyba připojení. Zkuste to prosím později nebo napište přímo na e-mail.';
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+
+    formResetBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formConfirmation.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // Inicializace
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderWork('all');
+  </script>
+</body>
+</html>
